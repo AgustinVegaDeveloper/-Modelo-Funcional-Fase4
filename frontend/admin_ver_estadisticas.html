@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <title>Ver Estadísticas | Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="dashboard-header admin-header">
+        <h1><i class="fas fa-chart-bar"></i> Ver Estadísticas</h1>
+        <nav class="dashboard-nav">
+            <div class="support-link-container" style="margin-right: 20px;"><a href="#support" class="support-button"><i class="fas fa-headset"></i> Soporte</a></div>
+            <a href="admin_dashboard.html" class="logout-button"><i class="fas fa-arrow-left"></i> Volver al Panel</a>
+        </nav>
+    </header>
+
+    <main class="dashboard-main admin-module-content">
+        <section class="stats-overview">
+            <h2>Resumen General</h2>
+            <div class="stat-item">
+                <p>Usuarios Registrados:</p>
+                <span id="totalUsers">150</span>
+            </div>
+            <div class="stat-item">
+                <p>Ejercicios Completados Hoy:</p>
+                <span id="exercisesToday">75</span>
+            </div>
+            <div class="stat-item">
+                <p>Tasa de Finalización Promedio:</p>
+                <span id="avgCompletion">65%</span>
+            </div>
+            <button onclick="refreshStats()">Actualizar Estadísticas (Simulado)</button>
+        </section>
+
+                <!-- Aquí podrías añadir mockups de gráficos si lo deseas -->
+        <section>
+            <h3>Actividad de Usuarios (Simulado)</h3>
+            <p><em>(Visualización de gráfico iría aquí)</em></p>
+            <h2><i class="fas fa-chart-line"></i> Actividad de Usuarios (Gráfica Simulada)</h2>
+            <div class="stats-graph-placeholder">
+                <p>📈 Visualización de Datos de Actividad 📊</p>
+                <span>(Aquí se mostraría una gráfica interactiva)</span>
+            </div>
+         </section>
+     </main>
+
+    <!-- Casilla de Chat para hablar con la IA -->
+    <div class="ai-chat-input-area">
+        <textarea placeholder="Consulta a la IA sobre las estadísticas..."></textarea>
+        <button type="button"><i class="fas fa-paper-plane"></i> Enviar</button>
+    </div>
+
+    <footer class="dashboard-footer">
+        <p>&copy; 2025 Plataforma Lógico-Matemática. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Globo flotante para chatear con la IA -->
+    <div class="ai-chat-float-bubble" onclick="alert('Abrir chat IA (simulación)')">
+        <i class="fas fa-comment-dots"></i>
+    </div>
+
+    <script>
+        function refreshStats() {
+            // Simula la actualización de datos
+            document.getElementById('totalUsers').textContent = Math.floor(Math.random() * 50) + 150;
+            document.getElementById('exercisesToday').textContent = Math.floor(Math.random() * 100);
+            document.getElementById('avgCompletion').textContent = (Math.floor(Math.random() * 40) + 50) + '%';
+            alert('Estadísticas actualizadas (simulación)');
+        }
+
+        // Cargar estadísticas iniciales (podría ser la misma función)
+        // refreshStats(); // Descomentar si quieres que se "carguen" al inicio
+    </script>
+</body>
+</html>

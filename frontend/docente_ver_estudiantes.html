@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <title>Ver Estudiantes | Docente</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="dashboard-header docente-header">
+        <h1><i class="fas fa-users"></i> Ver Estudiantes</h1>
+        <nav class="dashboard-nav">
+            <div class="support-link-container" style="margin-right: 20px;"><a href="#support" class="support-button"><i class="fas fa-headset"></i> Soporte</a></div>
+            <a href="docente_dashboard.html" class="logout-button"><i class="fas fa-arrow-left"></i> Volver al Dashboard</a>
+        </nav>
+    </header>
+
+    <main class="dashboard-main docente-module-content">
+        <section class="module-section">
+            <h2><i class="fas fa-search icon-blue"></i> Filtrar Estudiantes</h2>
+            <form id="filterStudentsForm" class="styled-form-inline">
+                <div>
+                    <label for="studentNameSearch">Nombre:</label>
+                    <input type="text" id="studentNameSearch" placeholder="Buscar por nombre...">
+                </div>
+                <div>
+                    <label for="studentCourseSearch">Curso:</label>
+                    <select id="studentCourseSearch">
+                        <option value="">Todos los Cursos</option>
+                        <option value="logica">Lógica Proposicional Avanzada</option>
+                        <option value="secuencias">Introducción a las Secuencias</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-form-submit"><i class="fas fa-filter"></i> Filtrar</button>
+            </form>
+        </section>
+
+        <section class="module-section">
+            <h2><i class="fas fa-user-graduate icon-green"></i> Lista de Estudiantes</h2>
+            <table id="studentsTable" class="styled-table">
+                <thead>
+                    <tr>
+                        <th>Nombre Completo</th>
+                        <th>Correo Electrónico</th>
+                        <th>Curso(s) Inscrito(s)</th>
+                        <th>Progreso General</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Laura Gómez</td>
+                        <td>laura.gomez@example.com</td>
+                        <td>Lógica Proposicional Avanzada</td>
+                        <td><div class="progress-bar-table" style="width: 80%; background-color: #4CAF50;">80%</div></td>
+                        <td><button class="btn-action btn-view"><i class="fas fa-eye"></i> Ver Detalles</button></td>
+                    </tr>
+                    <tr>
+                        <td>Pedro Martínez</td>
+                        <td>pedro.martinez@example.com</td>
+                        <td>Introducción a las Secuencias, Lógica Proposicional</td>
+                        <td><div class="progress-bar-table" style="width: 55%; background-color: #2196F3;">55%</div></td>
+                        <td><button class="btn-action btn-view"><i class="fas fa-eye"></i> Ver Detalles</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- Casilla de Chat para hablar con la IA -->
+    <div class="ai-chat-input-area">
+        <textarea placeholder="Consulta a la IA sobre tus estudiantes..."></textarea>
+        <button type="button"><i class="fas fa-paper-plane"></i> Enviar</button>
+    </div>
+
+    <footer class="dashboard-footer">
+        <p>&copy; 2025 Plataforma Lógico-Matemática. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Globo flotante para chatear con la IA -->
+    <div class="ai-chat-float-bubble" onclick="alert('Abrir chat IA (simulación)')">
+        <i class="fas fa-comment-dots"></i>
+    </div>
+    <script>
+        document.getElementById('filterStudentsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Filtro aplicado (simulación).');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <title>Estudiante | Plataforma de Estuddio Lógico-Matemática</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Zona de Estudiantes</h1>
+        <div id="quiz-container"></div>
+        <button id="next-btn">Siguiente</button>
+        <p id="score"></p>
+        <a href="dashboard.html">Ir al Dashboard</a>
+
+        <!-- Casilla de Chat para hablar con la IA -->
+        <div class="ai-chat-input-area">
+            <textarea placeholder="Escribe tu consulta para la IA aquí..."></textarea>
+            <button type="button"><i class="fas fa-paper-plane"></i> Enviar</button>
+        </div>
+    </main>
+
+    <!-- Globo flotante para chatear con la IA -->
+    <div class="ai-chat-float-bubble" onclick="alert('Abrir chat IA (simulación)')">
+        <i class="fas fa-comment-dots"></i>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        iniciarModulo('estudiante');
+    </script>
+</body>
+</html>

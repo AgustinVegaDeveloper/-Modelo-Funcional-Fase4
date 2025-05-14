@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <title>Gestionar Cursos | Docente</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="dashboard-header docente-header">
+        <h1><i class="fas fa-edit"></i> Gestionar Cursos</h1>
+        <nav class="dashboard-nav">
+            <div class="support-link-container" style="margin-right: 20px;"><a href="#support" class="support-button"><i class="fas fa-headset"></i> Soporte</a></div>
+            <a href="docente_dashboard.html" class="logout-button"><i class="fas fa-arrow-left"></i> Volver al Dashboard</a>
+        </nav>
+    </header>
+
+    <main class="dashboard-main docente-module-content">
+        <section class="module-section">
+            <h2><i class="fas fa-plus-circle icon-green"></i> Añadir Nuevo Curso</h2>
+            <form id="addCourseForm" class="styled-form">
+                <div>
+                    <label for="courseName">Nombre del Curso:</label>
+                    <input type="text" id="courseName" name="courseName" required>
+                </div>
+                <div>
+                    <label for="courseDescription">Descripción Breve:</label>
+                    <textarea id="courseDescription" name="courseDescription" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn-form-submit"><i class="fas fa-save"></i> Añadir Curso</button>
+            </form>
+        </section>
+
+        <section class="module-section">
+            <h2><i class="fas fa-list-alt icon-blue"></i> Cursos Existentes</h2>
+            <table id="coursesTable" class="styled-table">
+                <thead>
+                    <tr>
+                        <th>Nombre del Curso</th>
+                        <th>Descripción</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Lógica Proposicional Avanzada</td>
+                        <td>Profundización en tablas de verdad y equivalencias.</td>
+                        <td>
+                            <button class="btn-action btn-edit"><i class="fas fa-pencil-alt"></i> Editar</button>
+                            <button class="btn-action btn-delete" onclick="deleteRow(this)"><i class="fas fa-trash"></i> Eliminar</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Introducción a las Secuencias</td>
+                        <td>Conceptos básicos de secuencias numéricas y alfanuméricas.</td>
+                        <td>
+                            <button class="btn-action btn-edit"><i class="fas fa-pencil-alt"></i> Editar</button>
+                            <button class="btn-action btn-delete" onclick="deleteRow(this)"><i class="fas fa-trash"></i> Eliminar</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- Casilla de Chat para hablar con la IA -->
+    <div class="ai-chat-input-area">
+        <textarea placeholder="Pregunta a la IA sobre la gestión de cursos..."></textarea>
+        <button type="button"><i class="fas fa-paper-plane"></i> Enviar</button>
+    </div>
+
+    <footer class="dashboard-footer">
+        <p>&copy; 2025 Plataforma Lógico-Matemática. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Globo flotante para chatear con la IA -->
+    <div class="ai-chat-float-bubble" onclick="alert('Abrir chat IA (simulación)')">
+        <i class="fas fa-comment-dots"></i>
+    </div>
+
+    <script>
+        document.getElementById('addCourseForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Curso añadido (simulación). En una aplicación real, esto se guardaría en la base de datos.');
+            this.reset();
+        });
+
+        function deleteRow(button) {
+            if (confirm('¿Seguro que quieres eliminar este curso? (simulación)')) {
+                button.closest('tr').remove();
+            }
+        }
+    </script>
+</body>
+</html>

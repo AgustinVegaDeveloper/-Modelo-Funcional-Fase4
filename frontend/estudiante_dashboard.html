@@ -1,0 +1,48 @@
+
+ <!DOCTYPE html>
+ <html lang="es">
+ <head>
+     <meta charset="UTF-8">
+     <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script> <!-- Para iconos FontAwesome -->
+     <title>Dashboard Estudiante | Plataforma Lógico-Matemática</title>
+    <link rel="stylesheet" href="style.css"> <!-- Puedes usar el mismo CSS o uno específico -->
+ </head>
+ <body>
+    <header class="dashboard-header estudiante-header">
+        <h1><i class="fas fa-user-graduate"></i> Dashboard del Estudiante</h1>
+        <nav class="dashboard-nav">
+            <div class="support-link-container" style="margin-right: 20px;"><a href="#support" class="support-button"><i class="fas fa-headset"></i> Soporte</a></div>
+            <a href="index.html" class="logout-button"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
+        </nav>
+     </header>
+
+    <main class="dashboard-main">
+        <section class="welcome-message">
+            <h2>¡Bienvenido de nuevo!</h2>
+            <p>Aquí encontrarás tus cursos, ejercicios y podrás seguir tu progreso en el mundo del pensamiento lógico-matemático.</p>
+        </section>
+
+        <section class="dashboard-options">
+            <a href="estudiante_ver_cursos.html" class="dashboard-button"><i class="fas fa-book-open"></i> Ver Mis Cursos</a>
+            <a href="estudiante_realizar_ejercicios.html" class="dashboard-button"><i class="fas fa-pencil-alt"></i> Realizar Ejercicios</a>
+            <a href="estudiante_ver_progreso.html" class="dashboard-button"><i class="fas fa-chart-line"></i> Ver Mi Progreso</a>
+            <a href="estudiante_configuracion_cuenta.html" class="dashboard-button"><i class="fas fa-cog"></i> Configuración de Cuenta</a>
+        </section>
+    </main>
+
+    <!-- Casilla de Chat para hablar con la IA -->
+    <div class="ai-chat-input-area">
+        <textarea placeholder="¿En qué te puedo ayudar hoy?"></textarea>
+        <button type="button"><i class="fas fa-paper-plane"></i> Enviar</button>
+    </div>
+
+    <footer class="dashboard-footer">
+        <p>&copy; 2025 Plataforma Lógico-Matemática. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Globo flotante para chatear con la IA -->
+    <div class="ai-chat-float-bubble" onclick="alert('Abrir chat IA (simulación)')">
+        <i class="fas fa-comment-dots"></i>
+    </div>
+ </body>
+ </html>

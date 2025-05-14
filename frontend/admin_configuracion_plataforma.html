@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <title>Configuración Plataforma | Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="dashboard-header admin-header">
+        <h1><i class="fas fa-cogs"></i> Configuración de la Plataforma</h1>
+        <nav class="dashboard-nav">
+            <div class="support-link-container" style="margin-right: 20px;"><a href="#support" class="support-button"><i class="fas fa-headset"></i> Soporte</a></div>
+            <a href="admin_dashboard.html" class="logout-button"><i class="fas fa-arrow-left"></i> Volver al Panel</a>
+        </nav>
+    </header>
+
+    <main class="dashboard-main admin-module-content">
+        <section>
+            <h2>Ajustes Generales</h2>
+            <form id="settingsForm" class="admin-form">
+                <div>
+                    <label for="platformName">Nombre de la Plataforma:</label>
+                    <input type="text" id="platformName" value="Plataforma Lógico-Matemática">
+                </div>
+                <div>
+                    <label for="platformTheme">Tema de Color Principal:</label>
+                    <select id="platformTheme">
+                        <option value="azul">Azul (Predeterminado)</option>
+                        <option value="verde">Verde</option>
+                        <option value="oscuro">Oscuro</option>
+                    </select>
+                </div>
+                <div class="form-group-checkbox">
+                    <!-- <label for="maintenanceMode">Modo Mantenimiento:</label> -->
+                    <input type="checkbox" id="maintenanceMode" name="maintenanceMode">
+                    <label for="maintenanceMode" class="checkbox-label">Activar Modo Mantenimiento</label>
+                </div>
+                <button type="submit">Guardar Cambios</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Casilla de Chat para hablar con la IA -->
+    <div class="ai-chat-input-area">
+        <textarea placeholder="Pregunta a la IA sobre la configuración de la plataforma..."></textarea>
+        <button type="button"><i class="fas fa-paper-plane"></i> Enviar</button>
+    </div>
+
+    <footer class="dashboard-footer">
+        <p>&copy; 2025 Plataforma Lógico-Matemática. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Globo flotante para chatear con la IA -->
+    <div class="ai-chat-float-bubble" onclick="alert('Abrir chat IA (simulación)')">
+        <i class="fas fa-comment-dots"></i>
+    </div>
+
+    <script>
+        document.getElementById('settingsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const platformName = document.getElementById('platformName').value;
+            const theme = document.getElementById('platformTheme').value;
+            const maintenance = document.getElementById('maintenanceMode').checked;
+
+            // En una aplicación real, estos datos se enviarían a un backend.
+            alert('Configuración guardada (simulación):\nNombre: ' + platformName + '\nTema: ' + theme + '\nMantenimiento: ' + (maintenance ? 'Activado' : 'Desactivado'));
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <title>Gestionar Usuarios | Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="dashboard-header admin-header">
+        <h1><i class="fas fa-users-cog"></i> Gestionar Usuarios</h1>
+        <nav class="dashboard-nav">
+            <div class="support-link-container" style="margin-right: 20px;"><a href="#support" class="support-button"><i class="fas fa-headset"></i> Soporte</a></div>
+            <a href="admin_dashboard.html" class="logout-button"><i class="fas fa-arrow-left"></i> Volver al Panel</a>
+        </nav>
+    </header>
+
+    <main class="dashboard-main admin-module-content">
+        <section>
+            <h2>Añadir Nuevo Usuario</h2>
+            <form id="addUserForm" class="admin-form">
+                <div>
+                    <label for="userName">Nombre:</label>
+                    <input type="text" id="userName" required>
+                </div>
+                <div>
+                    <label for="userEmail">Email:</label>
+                    <input type="email" id="userEmail" required>
+                </div>
+                <div>
+                    <label for="userRole">Rol:</label>
+                    <select id="userRole">
+                        <option value="estudiante">Estudiante</option>
+                        <option value="docente">Docente</option>
+                    </select>
+                </div>
+                <button type="submit">Añadir Usuario</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Lista de Usuarios</h2>
+            <table id="userTable">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Email</th>
+                        <th>Rol</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Usuarios se añadirán aquí por JS -->
+                    <tr>
+                        <td>Ana Pérez</td>
+                        <td>ana.perez@example.com</td>
+                        <td>estudiante</td>
+                        <td><button class="delete-btn" onclick="deleteUser(this)">Eliminar</button></td>
+                    </tr>
+                     <tr>
+                        <td>Carlos Ruiz</td>
+                        <td>carlos.ruiz@example.com</td>
+                        <td>docente</td>
+                        <td><button class="delete-btn" onclick="deleteUser(this)">Eliminar</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- Casilla de Chat para hablar con la IA -->
+    <div class="ai-chat-input-area">
+        <textarea placeholder="Pregunta a la IA sobre la gestión de usuarios..."></textarea>
+        <button type="button"><i class="fas fa-paper-plane"></i> Enviar</button>
+    </div>
+
+    <footer class="dashboard-footer">
+        <p>&copy; 2025 Plataforma Lógico-Matemática. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Globo flotante para chatear con la IA -->
+    <div class="ai-chat-float-bubble" onclick="alert('Abrir chat IA (simulación)')">
+        <i class="fas fa-comment-dots"></i>
+    </div>
+
+    <script>
+        document.getElementById('addUserForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Lógica para añadir usuario a la tabla (simulada)
+            alert('Usuario añadido (simulación)');
+            this.reset(); // Limpia el formulario
+        });
+
+        function deleteUser(button) {
+            // Lógica para eliminar usuario de la tabla (simulada)
+            if (confirm('¿Seguro que quieres eliminar este usuario? (simulación)')) {
+                button.closest('tr').remove();
+            }
+        }
+    </script>
+</body>
+</html>

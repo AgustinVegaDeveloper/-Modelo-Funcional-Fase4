@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <title>Calificaciones | Docente</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="dashboard-header docente-header">
+        <h1><i class="fas fa-clipboard-check"></i> Calificaciones de Estudiantes</h1>
+        <nav class="dashboard-nav">
+            <div class="support-link-container" style="margin-right: 20px;"><a href="#support" class="support-button"><i class="fas fa-headset"></i> Soporte</a></div>
+            <a href="docente_dashboard.html" class="logout-button"><i class="fas fa-arrow-left"></i> Volver al Dashboard</a>
+        </nav>
+    </header>
+
+    <main class="dashboard-main docente-module-content">
+        <section class="module-section">
+            <h2><i class="fas fa-filter icon-teal"></i> Filtrar Calificaciones</h2>
+            <form id="filterGradesForm" class="styled-form-inline">
+                <div>
+                    <label for="gradeCourseSearch">Curso:</label>
+                    <select id="gradeCourseSearch">
+                        <option value="">Todos los Cursos</option>
+                        <option value="logica_av">Lógica Proposicional Avanzada</option>
+                        <option value="secuencias_intro">Introducción a las Secuencias</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="gradeStudentSearch">Estudiante:</label>
+                    <input type="text" id="gradeStudentSearch" placeholder="Nombre del estudiante...">
+                </div>
+                <button type="submit" class="btn-form-submit"><i class="fas fa-search"></i> Ver Calificaciones</button>
+            </form>
+        </section>
+
+        <section class="module-section">
+            <h2><i class="fas fa-graduation-cap icon-blue"></i> Resultados</h2>
+            <table id="gradesTable" class="styled-table">
+                <thead>
+                    <tr>
+                        <th>Estudiante</th>
+                        <th>Curso</th>
+                        <th>Ejercicio/Evaluación</th>
+                        <th>Calificación</th>
+                        <th>Fecha</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Laura Gómez</td>
+                        <td>Lógica Proposicional Avanzada</td>
+                        <td>Examen Parcial 1</td>
+                        <td><span class="grade-high">9.5/10</span></td>
+                        <td>2024-05-10</td>
+                        <td><button class="btn-action btn-view"><i class="fas fa-file-alt"></i> Revisar</button></td>
+                    </tr>
+                    <tr>
+                        <td>Pedro Martínez</td>
+                        <td>Introducción a las Secuencias</td>
+                        <td>Tarea 3: Patrones Complejos</td>
+                        <td><span class="grade-medium">7.0/10</span></td>
+                        <td>2024-05-12</td>
+                        <td><button class="btn-action btn-view"><i class="fas fa-file-alt"></i> Revisar</button></td>
+                    </tr>
+                    <!-- Más filas simuladas -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- Casilla de Chat para hablar con la IA -->
+    <div class="ai-chat-input-area">
+        <textarea placeholder="Consulta a la IA sobre el sistema de calificaciones."></textarea>
+        <button type="button"><i class="fas fa-paper-plane"></i> Enviar</button>
+    </div>
+
+    <footer class="dashboard-footer">
+        <p>&copy; 2025 Plataforma Lógico-Matemática. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Globo flotante para chatear con la IA -->
+    <div class="ai-chat-float-bubble" onclick="alert('Abrir chat IA (simulación)')">
+        <i class="fas fa-comment-dots"></i>
+    </div>
+    <script>
+        document.getElementById('filterGradesForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Mostrando calificaciones filtradas (simulación).');
+        });
+    </script>
+</body>
+</html>

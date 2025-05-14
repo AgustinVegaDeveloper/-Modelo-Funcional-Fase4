@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <title>Plataforma de Estudio Lógico-Matemática</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <div class="project-info-container">
+            <!-- Título Principal del Proyecto -->
+            <h1 class="project-main-title">Integración de tecnologías digitales en el pensamiento lógico y herramientas
+digitales para estudiantes de primera matrícula en la UNAD UDR Aguachica</h1>
+
+            <!-- Sección de Autores -->
+            <div class="authors-details">
+                <h2>Autores</h2>
+                <p>Agustín Alberto Vega Basto</p>
+                <p>Disnella Judith Manjarres Jiménez</p>
+            </div>
+
+            <!-- Detalles Adicionales del Proyecto -->
+            <div class="project-meta-details">
+                <p>Proyecto de Grado</p>
+                <p>Mayo 2025</p>
+            </div>
+        </div>
+        <div class="login-container">
+            <h2>Bienvenido a la Plataforma de Estudio Pensamiento Lógico-Matemático</h2>
+            <form id="login-form">
+                <label for="username">Nombre de Usuario:</label>
+                <input type="text" id="username" name="username" required>
+
+                <label for="password">Contraseña:</label>
+                <input type="password" id="password" name="password" required>
+
+                <label for="rol">Selecciona tu rol:</label> <!-- Se mantiene para la lógica de redirección -->
+                <select id="rol" name="rol">
+                    <option value="estudiante">Estudiante</option>
+                    <option value="docente">Docente</option>
+                    <option value="admin">Administrador</option>
+                </select>
+
+                <button type="submit">Ingresar</button>
+            </form>
+        </div>
+
+        <!-- Casilla de Chat para hablar con la IA -->
+        <div class="ai-chat-input-area">
+            <textarea placeholder="Escribe tu consulta para la IA aquí..."></textarea>
+            <button type="button"><i class="fas fa-paper-plane"></i> Enviar</button>
+        </div>
+    </main>
+
+    <!-- Globo flotante para chatear con la IA -->
+    <div class="ai-chat-float-bubble" onclick="alert('Abrir chat IA (simulación)')">
+        <i class="fas fa-comment-dots"></i>
+    </div>
+
+    <script>
+        document.getElementById('login-form').onsubmit = function(e) {
+            e.preventDefault();
+            const rol = document.getElementById('rol').value;
+            const username = document.getElementById('username').value;
+            // En una aplicación real, aquí validarías el username y password
+            // Por ahora, solo redirigimos basado en el rol.
+            console.log('Usuario:', username, 'Rol:', rol); // Para depuración
+
+            // Redirige a páginas específicas, por ejemplo: dashboard_estudiante.html
+            window.location.href = rol + '_dashboard.html'; // Ajusta esto según tus nombres de archivo
+        }
+    </script>
+</body>
+</html>
