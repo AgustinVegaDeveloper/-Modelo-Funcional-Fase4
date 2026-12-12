@@ -1,48 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem("color-scheme");if(s){document.querySelector('meta[name="color-scheme"]').content=s;document.documentElement.dataset.scheme=s;}}catch{}</script>
+  <title>Dashboard Estudiante | Plataforma Lógico-Matemática</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="estudiante_dashboard">
+  <header class="dashboard-header estudiante-header" data-app-header data-role="estudiante" data-title="Dashboard del Estudiante"></header>
 
- <!DOCTYPE html>
- <html lang="es">
- <head>
-     <meta charset="UTF-8">
-     <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script> <!-- Para iconos FontAwesome -->
-     <title>Dashboard Estudiante | Plataforma Lógico-Matemática</title>
-    <link rel="stylesheet" href="style.css"> <!-- Puedes usar el mismo CSS o uno específico -->
- </head>
- <body>
-    <header class="dashboard-header estudiante-header">
-        <h1><i class="fas fa-user-graduate"></i> Dashboard del Estudiante</h1>
-        <nav class="dashboard-nav">
-            <div class="support-link-container" style="margin-right: 20px;"><a href="#support" class="support-button"><i class="fas fa-headset"></i> Soporte</a></div>
-            <a href="index.html" class="logout-button"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
-        </nav>
-     </header>
+  <main class="dashboard-main">
+    <section class="module-section">
+      <div class="section-header">
+        <div>
+          <h2 id="welcomeTitle">¡Bienvenido de nuevo!</h2>
+          <p class="section-lead">Explora tus cursos, resuelve ejercicios interactivos y sigue tu progreso en pensamiento lógico-matemático.</p>
+        </div>
+        <a href="estudiante_realizar_ejercicios.html" class="btn btn-primary">Continuar practicando</a>
+      </div>
+      <div id="studentKpis" class="kpi-grid"></div>
+    </section>
 
-    <main class="dashboard-main">
-        <section class="welcome-message">
-            <h2>¡Bienvenido de nuevo!</h2>
-            <p>Aquí encontrarás tus cursos, ejercicios y podrás seguir tu progreso en el mundo del pensamiento lógico-matemático.</p>
-        </section>
+    <section class="module-section">
+      <div class="section-header">
+        <h2>Módulos de Estudio</h2>
+      </div>
+      <div id="studentTiles" class="dashboard-options"></div>
+    </section>
 
-        <section class="dashboard-options">
-            <a href="estudiante_ver_cursos.html" class="dashboard-button"><i class="fas fa-book-open"></i> Ver Mis Cursos</a>
-            <a href="estudiante_realizar_ejercicios.html" class="dashboard-button"><i class="fas fa-pencil-alt"></i> Realizar Ejercicios</a>
-            <a href="estudiante_ver_progreso.html" class="dashboard-button"><i class="fas fa-chart-line"></i> Ver Mi Progreso</a>
-            <a href="estudiante_configuracion_cuenta.html" class="dashboard-button"><i class="fas fa-cog"></i> Configuración de Cuenta</a>
-        </section>
-    </main>
+    <section class="module-section">
+      <div class="section-header">
+        <h2>Avance en Tus Cursos</h2>
+        <a href="estudiante_ver_progreso.html" class="btn btn-outline btn-sm">Ver historial y logros</a>
+      </div>
+      <div id="studentRecentProgress" style="display:flex;flex-direction:column;gap:1rem;"></div>
+    </section>
+  </main>
 
-    <!-- Casilla de Chat para hablar con la IA -->
-    <div class="ai-chat-input-area">
-        <textarea placeholder="¿En qué te puedo ayudar hoy?"></textarea>
-        <button type="button"><i class="fas fa-paper-plane"></i> Enviar</button>
-    </div>
+  <div class="ai-chat-input-area"></div>
 
-    <footer class="dashboard-footer">
-        <p>&copy; 2025 Plataforma Lógico-Matemática. Todos los derechos reservados.</p>
-    </footer>
+  <footer class="dashboard-footer">
+    <p>&copy; 2025–2026 <span data-platform-name>Plataforma Lógico-Matemática</span> · UNAD UDR Aguachica</p>
+  </footer>
 
-    <!-- Globo flotante para chatear con la IA -->
-    <div class="ai-chat-float-bubble" onclick="alert('Abrir chat IA (simulación)')">
-        <i class="fas fa-comment-dots"></i>
-    </div>
- </body>
- </html>
+  <button type="button" class="ai-chat-float-bubble" data-open-ai aria-label="Abrir Tutor IA"></button>
+
+  <script type="module" src="js/estudiante.js"></script>
+</body>
+</html>

@@ -1,48 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem("color-scheme");if(s){document.querySelector('meta[name="color-scheme"]').content=s;document.documentElement.dataset.scheme=s;}}catch{}</script>
+  <title>Dashboard Docente | Plataforma Lógico-Matemática</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="docente_dashboard">
+  <header class="dashboard-header docente-header" data-app-header data-role="docente" data-title="Dashboard del Docente"></header>
 
- <!DOCTYPE html>
- <html lang="es">
- <head>
-     <meta charset="UTF-8">
-     <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script> <!-- Para iconos FontAwesome -->
-     <title>Dashboard Docente | Plataforma Lógico-Matemática</title>
-     <link rel="stylesheet" href="style.css">
- </head>
- <body>
-    <header class="dashboard-header docente-header">
-        <h1><i class="fas fa-chalkboard-teacher"></i> Dashboard del Docente</h1>
-        <nav class="dashboard-nav">
-            <div class="support-link-container" style="margin-right: 20px;"><a href="#support" class="support-button"><i class="fas fa-headset"></i> Soporte</a></div>
-            <a href="index.html" class="logout-button"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
-        </nav>
-     </header>
+  <main class="dashboard-main">
+    <section class="module-section">
+      <div class="section-header">
+        <div>
+          <h2 id="welcomeTitle">¡Bienvenido, Docente!</h2>
+          <p class="section-lead">Gestiona tus cursos, crea ejercicios interactivos y haz seguimiento al rendimiento de tus estudiantes.</p>
+        </div>
+        <a href="docente_crear_ejercicios.html" class="btn btn-primary">Crear nuevo ejercicio</a>
+      </div>
+      <div id="docenteKpis" class="kpi-grid"></div>
+    </section>
 
-    <main class="dashboard-main">
-        <section class="welcome-message">
-            <h2>¡Bienvenido, Docente!</h2>
-            <p>Desde aquí podrás gestionar tus cursos, crear nuevo material y seguir el avance de tus estudiantes.</p>
-        </section>
+    <section class="module-section">
+      <div class="section-header">
+        <h2>Herramientas Docentes</h2>
+      </div>
+      <div id="docenteTiles" class="dashboard-options"></div>
+    </section>
+  </main>
 
-        <section class="dashboard-options">
-            <a href="docente_gestionar_cursos.html" class="dashboard-button"><i class="fas fa-edit"></i> Gestionar Cursos</a>
-            <a href="docente_ver_estudiantes.html" class="dashboard-button"><i class="fas fa-users"></i> Ver Estudiantes</a>
-            <a href="docente_crear_ejercicios.html" class="dashboard-button"><i class="fas fa-plus-square"></i> Crear Ejercicios</a>
-            <a href="docente_calificaciones.html" class="dashboard-button"><i class="fas fa-clipboard-check"></i> Calificaciones</a>
-        </section>
-    </main>
+  <div class="ai-chat-input-area"></div>
 
-    <!-- Casilla de Chat para hablar con la IA -->
-    <div class="ai-chat-input-area">
-        <textarea placeholder="Consulta a la IA sobre gestión de cursos o estudiantes..."></textarea>
-        <button type="button"><i class="fas fa-paper-plane"></i> Enviar</button>
-    </div>
+  <footer class="dashboard-footer">
+    <p>&copy; 2025–2026 <span data-platform-name>Plataforma Lógico-Matemática</span> · UNAD UDR Aguachica</p>
+  </footer>
 
-    <footer class="dashboard-footer">
-        <p>&copy; 2025 Plataforma Lógico-Matemática. Todos los derechos reservados.</p>
-    </footer>
+  <button type="button" class="ai-chat-float-bubble" data-open-ai aria-label="Abrir Tutor IA"></button>
 
-    <!-- Globo flotante para chatear con la IA -->
-    <div class="ai-chat-float-bubble" onclick="alert('Abrir chat IA (simulación)')">
-        <i class="fas fa-comment-dots"></i>
-    </div>
- </body>
- </html>
+  <script type="module" src="js/docente.js"></script>
+</body>
+</html>

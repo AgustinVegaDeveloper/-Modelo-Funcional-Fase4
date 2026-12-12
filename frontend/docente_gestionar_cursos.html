@@ -1,95 +1,90 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
-    <title>Gestionar Cursos | Docente</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem("color-scheme");if(s){document.querySelector('meta[name="color-scheme"]').content=s;document.documentElement.dataset.scheme=s;}}catch{}</script>
+  <title>Gestionar Cursos | Docente</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-    <header class="dashboard-header docente-header">
-        <h1><i class="fas fa-edit"></i> Gestionar Cursos</h1>
-        <nav class="dashboard-nav">
-            <div class="support-link-container" style="margin-right: 20px;"><a href="#support" class="support-button"><i class="fas fa-headset"></i> Soporte</a></div>
-            <a href="docente_dashboard.html" class="logout-button"><i class="fas fa-arrow-left"></i> Volver al Dashboard</a>
-        </nav>
-    </header>
+<body data-page="docente_cursos">
+  <header class="dashboard-header docente-header" data-app-header data-role="docente" data-title="Gestionar Cursos" data-back="docente_dashboard.html" data-back-label="Dashboard"></header>
 
-    <main class="dashboard-main docente-module-content">
-        <section class="module-section">
-            <h2><i class="fas fa-plus-circle icon-green"></i> Añadir Nuevo Curso</h2>
-            <form id="addCourseForm" class="styled-form">
-                <div>
-                    <label for="courseName">Nombre del Curso:</label>
-                    <input type="text" id="courseName" name="courseName" required>
-                </div>
-                <div>
-                    <label for="courseDescription">Descripción Breve:</label>
-                    <textarea id="courseDescription" name="courseDescription" rows="3" required></textarea>
-                </div>
-                <button type="submit" class="btn-form-submit"><i class="fas fa-save"></i> Añadir Curso</button>
-            </form>
-        </section>
+  <main class="dashboard-main">
+    <section class="module-section">
+      <div class="section-header">
+        <h2>Añadir Nuevo Curso</h2>
+      </div>
+      <form id="addCourseForm" class="styled-form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="courseName">Nombre del curso</label>
+            <input type="text" id="courseName" placeholder="Ej: Tablas de Verdad Aplicadas" required>
+          </div>
+          <div class="field">
+            <label for="courseCategory">Categoría</label>
+            <input type="text" id="courseCategory" value="Pensamiento Lógico" required>
+          </div>
+          <div class="field">
+            <label for="courseLevel">Nivel</label>
+            <select id="courseLevel">
+              <option value="Inicial">Inicial</option>
+              <option value="Intermedio">Intermedio</option>
+              <option value="Avanzado">Avanzado</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="courseIcon">Ícono</label>
+            <select id="courseIcon">
+              <option value="brain">Lógica / Cerebro</option>
+              <option value="trending-up">Secuencias y Series</option>
+              <option value="puzzle">Acertijos</option>
+              <option value="calculator">Matemática / Cálculo</option>
+              <option value="book">Lectura / General</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="courseDescription">Descripción breve</label>
+          <textarea id="courseDescription" rows="3" placeholder="Objetivos y temas que abordará el estudiante..." required></textarea>
+        </div>
+        <div>
+          <button type="submit" class="btn btn-primary">Añadir curso</button>
+        </div>
+      </form>
+    </section>
 
-        <section class="module-section">
-            <h2><i class="fas fa-list-alt icon-blue"></i> Cursos Existentes</h2>
-            <table id="coursesTable" class="styled-table">
-                <thead>
-                    <tr>
-                        <th>Nombre del Curso</th>
-                        <th>Descripción</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Lógica Proposicional Avanzada</td>
-                        <td>Profundización en tablas de verdad y equivalencias.</td>
-                        <td>
-                            <button class="btn-action btn-edit"><i class="fas fa-pencil-alt"></i> Editar</button>
-                            <button class="btn-action btn-delete" onclick="deleteRow(this)"><i class="fas fa-trash"></i> Eliminar</button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Introducción a las Secuencias</td>
-                        <td>Conceptos básicos de secuencias numéricas y alfanuméricas.</td>
-                        <td>
-                            <button class="btn-action btn-edit"><i class="fas fa-pencil-alt"></i> Editar</button>
-                            <button class="btn-action btn-delete" onclick="deleteRow(this)"><i class="fas fa-trash"></i> Eliminar</button>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-    </main>
+    <section class="module-section">
+      <div class="section-header">
+        <h2 id="coursesTableCaption">Cursos Existentes</h2>
+      </div>
+      <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="coursesTableCaption">
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th>Curso</th>
+              <th>Descripción</th>
+              <th>Nivel</th>
+              <th>Ejercicios</th>
+              <th>Estudiantes</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="coursesTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
 
-    <!-- Casilla de Chat para hablar con la IA -->
-    <div class="ai-chat-input-area">
-        <textarea placeholder="Pregunta a la IA sobre la gestión de cursos..."></textarea>
-        <button type="button"><i class="fas fa-paper-plane"></i> Enviar</button>
-    </div>
+  <div class="ai-chat-input-area"></div>
 
-    <footer class="dashboard-footer">
-        <p>&copy; 2025 Plataforma Lógico-Matemática. Todos los derechos reservados.</p>
-    </footer>
+  <footer class="dashboard-footer">
+    <p>&copy; 2025–2026 <span data-platform-name>Plataforma Lógico-Matemática</span> · UNAD UDR Aguachica</p>
+  </footer>
 
-    <!-- Globo flotante para chatear con la IA -->
-    <div class="ai-chat-float-bubble" onclick="alert('Abrir chat IA (simulación)')">
-        <i class="fas fa-comment-dots"></i>
-    </div>
+  <button type="button" class="ai-chat-float-bubble" data-open-ai aria-label="Abrir Tutor IA"></button>
 
-    <script>
-        document.getElementById('addCourseForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            alert('Curso añadido (simulación). En una aplicación real, esto se guardaría en la base de datos.');
-            this.reset();
-        });
-
-        function deleteRow(button) {
-            if (confirm('¿Seguro que quieres eliminar este curso? (simulación)')) {
-                button.closest('tr').remove();
-            }
-        }
-    </script>
+  <script type="module" src="js/docente.js"></script>
 </body>
 </html>

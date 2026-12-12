@@ -1,71 +1,75 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
-    <title>Configuración Plataforma | Admin</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem("color-scheme");if(s){document.querySelector('meta[name="color-scheme"]').content=s;document.documentElement.dataset.scheme=s;}}catch{}</script>
+  <title>Configuración Plataforma | Admin</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-    <header class="dashboard-header admin-header">
-        <h1><i class="fas fa-cogs"></i> Configuración de la Plataforma</h1>
-        <nav class="dashboard-nav">
-            <div class="support-link-container" style="margin-right: 20px;"><a href="#support" class="support-button"><i class="fas fa-headset"></i> Soporte</a></div>
-            <a href="admin_dashboard.html" class="logout-button"><i class="fas fa-arrow-left"></i> Volver al Panel</a>
-        </nav>
-    </header>
+<body data-page="admin_configuracion">
+  <header class="dashboard-header admin-header" data-app-header data-role="administrador" data-title="Configuración de la Plataforma" data-back="admin_dashboard.html" data-back-label="Panel"></header>
 
-    <main class="dashboard-main admin-module-content">
-        <section>
-            <h2>Ajustes Generales</h2>
-            <form id="settingsForm" class="admin-form">
-                <div>
-                    <label for="platformName">Nombre de la Plataforma:</label>
-                    <input type="text" id="platformName" value="Plataforma Lógico-Matemática">
-                </div>
-                <div>
-                    <label for="platformTheme">Tema de Color Principal:</label>
-                    <select id="platformTheme">
-                        <option value="azul">Azul (Predeterminado)</option>
-                        <option value="verde">Verde</option>
-                        <option value="oscuro">Oscuro</option>
-                    </select>
-                </div>
-                <div class="form-group-checkbox">
-                    <!-- <label for="maintenanceMode">Modo Mantenimiento:</label> -->
-                    <input type="checkbox" id="maintenanceMode" name="maintenanceMode">
-                    <label for="maintenanceMode" class="checkbox-label">Activar Modo Mantenimiento</label>
-                </div>
-                <button type="submit">Guardar Cambios</button>
-            </form>
-        </section>
-    </main>
+  <main class="dashboard-main">
+    <section class="module-section" style="max-width:760px;width:100%;margin:0 auto;">
+      <div class="section-header">
+        <div>
+          <h2>Ajustes Generales</h2>
+          <p class="section-lead">Los cambios se persisten en la tabla <code>configuracion</code> de SQLite y se aplican a todos los usuarios.</p>
+        </div>
+      </div>
 
-    <!-- Casilla de Chat para hablar con la IA -->
-    <div class="ai-chat-input-area">
-        <textarea placeholder="Pregunta a la IA sobre la configuración de la plataforma..."></textarea>
-        <button type="button"><i class="fas fa-paper-plane"></i> Enviar</button>
-    </div>
+      <form id="settingsForm" class="styled-form">
+        <div class="field">
+          <label for="platformName">Nombre de la plataforma</label>
+          <input type="text" id="platformName" required>
+        </div>
 
-    <footer class="dashboard-footer">
-        <p>&copy; 2025 Plataforma Lógico-Matemática. Todos los derechos reservados.</p>
-    </footer>
+        <div class="field">
+          <label for="platformTheme">Tema visual principal</label>
+          <select id="platformTheme">
+            <option value="azul">Azul UNAD (Predeterminado)</option>
+            <option value="verde">Verde Académico</option>
+            <option value="oscuro">Modo Oscuro</option>
+          </select>
+        </div>
 
-    <!-- Globo flotante para chatear con la IA -->
-    <div class="ai-chat-float-bubble" onclick="alert('Abrir chat IA (simulación)')">
-        <i class="fas fa-comment-dots"></i>
-    </div>
+        <div class="field">
+          <label for="platformWelcome">Descripción institucional en portada</label>
+          <textarea id="platformWelcome" rows="3"></textarea>
+        </div>
 
-    <script>
-        document.getElementById('settingsForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const platformName = document.getElementById('platformName').value;
-            const theme = document.getElementById('platformTheme').value;
-            const maintenance = document.getElementById('maintenanceMode').checked;
+        <label class="form-checkbox">
+          <input type="checkbox" id="maintenanceMode" name="maintenanceMode">
+          <span>Activar modo mantenimiento (solo administradores podrán iniciar sesión)</span>
+        </label>
 
-            // En una aplicación real, estos datos se enviarían a un backend.
-            alert('Configuración guardada (simulación):\nNombre: ' + platformName + '\nTema: ' + theme + '\nMantenimiento: ' + (maintenance ? 'Activado' : 'Desactivado'));
-        });
-    </script>
+        <div>
+          <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="module-section" style="max-width:760px;width:100%;margin:0 auto;">
+      <div class="section-header">
+        <div>
+          <h2>Mantenimiento de Base de Datos SQLite</h2>
+          <p class="section-lead">Útil para presentaciones o pruebas académicas: restaura el estado inicial de demostración.</p>
+        </div>
+      </div>
+      <button type="button" id="resetDemoBtn" class="btn btn-danger">Restaurar datos de demostración</button>
+    </section>
+  </main>
+
+  <div class="ai-chat-input-area"></div>
+
+  <footer class="dashboard-footer">
+    <p>&copy; 2025–2026 <span data-platform-name>Plataforma Lógico-Matemática</span> · UNAD UDR Aguachica</p>
+  </footer>
+
+  <button type="button" class="ai-chat-float-bubble" data-open-ai aria-label="Abrir Tutor IA"></button>
+
+  <script type="module" src="js/admin.js"></script>
 </body>
 </html>

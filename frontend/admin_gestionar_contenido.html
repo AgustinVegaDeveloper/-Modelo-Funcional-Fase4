@@ -1,71 +1,75 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
-    <title>Gestionar Contenido | Admin</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem("color-scheme");if(s){document.querySelector('meta[name="color-scheme"]').content=s;document.documentElement.dataset.scheme=s;}}catch{}</script>
+  <title>Gestionar Contenido | Admin</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-    <header class="dashboard-header admin-header">
-        <h1><i class="fas fa-folder-open"></i> Gestionar Contenido</h1>
-        <nav class="dashboard-nav">
-            <div class="support-link-container" style="margin-right: 20px;"><a href="#support" class="support-button"><i class="fas fa-headset"></i> Soporte</a></div>
-            <a href="admin_dashboard.html" class="logout-button"><i class="fas fa-arrow-left"></i> Volver al Panel</a>
-        </nav>
-    </header>
+<body data-page="admin_contenido">
+  <header class="dashboard-header admin-header" data-app-header data-role="administrador" data-title="Gestionar Contenido" data-back="admin_dashboard.html" data-back-label="Panel"></header>
 
-    <main class="dashboard-main admin-module-content">
-        <section>
-            <h2>Añadir Nuevo Módulo de Contenido</h2>
-            <form id="addContentForm" class="admin-form">
-                <div>
-                    <label for="moduleName">Nombre del Módulo:</label>
-                    <input type="text" id="moduleName" required>
-                </div>
-                <button type="submit">Añadir Módulo</button>
-            </form>
-        </section>
+  <main class="dashboard-main">
+    <section class="module-section">
+      <div class="section-header">
+        <h2>Publicar Material de Apoyo</h2>
+      </div>
+      <form id="addContentForm" class="styled-form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="contentCourse">Curso destino</label>
+            <select id="contentCourse" required></select>
+          </div>
+          <div class="field">
+            <label for="contentTitle">Título del recurso</label>
+            <input type="text" id="contentTitle" placeholder="Ej: Guía de Equivalencias Lógicas" required>
+          </div>
+          <div class="field">
+            <label for="contentType">Tipo de recurso</label>
+            <select id="contentType">
+              <option value="lectura">Lectura</option>
+              <option value="video">Video</option>
+              <option value="pdf">PDF</option>
+              <option value="enlace">Enlace externo</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="contentUrl">URL del recurso (opcional)</label>
+            <input type="url" id="contentUrl" placeholder="https://...">
+          </div>
+        </div>
+        <div class="field">
+          <label for="contentDescription">Descripción</label>
+          <textarea id="contentDescription" rows="2" placeholder="Resumen breve del contenido para el estudiante..."></textarea>
+        </div>
+        <div>
+          <button type="submit" class="btn btn-primary">Publicar material</button>
+        </div>
+      </form>
+    </section>
 
-        <section>
-            <h2>Módulos Existentes</h2>
-            <ul id="contentList">
-                <li>Introducción a la Lógica</li>
-                <li>Series Numéricas</li>
-                <li>Problemas de Razonamiento</li>
-            </ul>
-        </section>
-    </main>
+    <section class="module-section">
+      <div class="section-header">
+        <h2>Contenidos Existentes</h2>
+        <div class="field" style="min-width:230px;">
+          <label for="filterContentCourse" class="visually-hidden">Filtrar por curso</label>
+          <select id="filterContentCourse"></select>
+        </div>
+      </div>
+      <ul id="contentList" class="item-list"></ul>
+    </section>
+  </main>
 
-    <!-- Casilla de Chat para hablar con la IA -->
-    <div class="ai-chat-input-area">
-        <textarea placeholder="Consulta a la IA sobre la gestión de contenido..."></textarea>
-        <button type="button"><i class="fas fa-paper-plane"></i> Enviar</button>
-    </div>
+  <div class="ai-chat-input-area"></div>
 
-    <footer class="dashboard-footer">
-        <p>&copy; 2025 Plataforma Lógico-Matemática. Todos los derechos reservados.</p>
-    </footer>
+  <footer class="dashboard-footer">
+    <p>&copy; 2025–2026 <span data-platform-name>Plataforma Lógico-Matemática</span> · UNAD UDR Aguachica</p>
+  </footer>
 
-    <!-- Globo flotante para chatear con la IA -->
-    <div class="ai-chat-float-bubble" onclick="alert('Abrir chat IA (simulación)')">
-        <i class="fas fa-comment-dots"></i>
-    </div>
+  <button type="button" class="ai-chat-float-bubble" data-open-ai aria-label="Abrir Tutor IA"></button>
 
-    <script>
-        document.getElementById('addContentForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const moduleName = document.getElementById('moduleName').value;
-            if (moduleName.trim() !== '') {
-                const listItem = document.createElement('li');
-                listItem.textContent = moduleName;
-                document.getElementById('contentList').appendChild(listItem);
-                alert('Módulo "' + moduleName + '" añadido (simulación)');
-                this.reset();
-            } else {
-                alert('Por favor, ingresa un nombre para el módulo.');
-            }
-        });
-    </script>
+  <script type="module" src="js/admin.js"></script>
 </body>
 </html>

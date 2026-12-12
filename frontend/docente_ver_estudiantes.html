@@ -1,91 +1,64 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
-    <title>Ver Estudiantes | Docente</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem("color-scheme");if(s){document.querySelector('meta[name="color-scheme"]').content=s;document.documentElement.dataset.scheme=s;}}catch{}</script>
+  <title>Ver Estudiantes | Docente</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-    <header class="dashboard-header docente-header">
-        <h1><i class="fas fa-users"></i> Ver Estudiantes</h1>
-        <nav class="dashboard-nav">
-            <div class="support-link-container" style="margin-right: 20px;"><a href="#support" class="support-button"><i class="fas fa-headset"></i> Soporte</a></div>
-            <a href="docente_dashboard.html" class="logout-button"><i class="fas fa-arrow-left"></i> Volver al Dashboard</a>
-        </nav>
-    </header>
+<body data-page="docente_estudiantes">
+  <header class="dashboard-header docente-header" data-app-header data-role="docente" data-title="Estudiantes Inscritos" data-back="docente_dashboard.html" data-back-label="Dashboard"></header>
 
-    <main class="dashboard-main docente-module-content">
-        <section class="module-section">
-            <h2><i class="fas fa-search icon-blue"></i> Filtrar Estudiantes</h2>
-            <form id="filterStudentsForm" class="styled-form-inline">
-                <div>
-                    <label for="studentNameSearch">Nombre:</label>
-                    <input type="text" id="studentNameSearch" placeholder="Buscar por nombre...">
-                </div>
-                <div>
-                    <label for="studentCourseSearch">Curso:</label>
-                    <select id="studentCourseSearch">
-                        <option value="">Todos los Cursos</option>
-                        <option value="logica">Lógica Proposicional Avanzada</option>
-                        <option value="secuencias">Introducción a las Secuencias</option>
-                    </select>
-                </div>
-                <button type="submit" class="btn-form-submit"><i class="fas fa-filter"></i> Filtrar</button>
-            </form>
-        </section>
+  <main class="dashboard-main">
+    <section class="module-section">
+      <div class="section-header">
+        <h2>Filtrar Estudiantes</h2>
+      </div>
+      <form id="filterStudentsForm" class="form-inline">
+        <div class="field">
+          <label for="studentNameSearch">Nombre o correo</label>
+          <input type="search" id="studentNameSearch" placeholder="Buscar estudiante...">
+        </div>
+        <div class="field">
+          <label for="studentCourseSearch">Curso</label>
+          <select id="studentCourseSearch"></select>
+        </div>
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+      </form>
+    </section>
 
-        <section class="module-section">
-            <h2><i class="fas fa-user-graduate icon-green"></i> Lista de Estudiantes</h2>
-            <table id="studentsTable" class="styled-table">
-                <thead>
-                    <tr>
-                        <th>Nombre Completo</th>
-                        <th>Correo Electrónico</th>
-                        <th>Curso(s) Inscrito(s)</th>
-                        <th>Progreso General</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Laura Gómez</td>
-                        <td>laura.gomez@example.com</td>
-                        <td>Lógica Proposicional Avanzada</td>
-                        <td><div class="progress-bar-table" style="width: 80%; background-color: #4CAF50;">80%</div></td>
-                        <td><button class="btn-action btn-view"><i class="fas fa-eye"></i> Ver Detalles</button></td>
-                    </tr>
-                    <tr>
-                        <td>Pedro Martínez</td>
-                        <td>pedro.martinez@example.com</td>
-                        <td>Introducción a las Secuencias, Lógica Proposicional</td>
-                        <td><div class="progress-bar-table" style="width: 55%; background-color: #2196F3;">55%</div></td>
-                        <td><button class="btn-action btn-view"><i class="fas fa-eye"></i> Ver Detalles</button></td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-    </main>
+    <section class="module-section">
+      <div class="section-header">
+        <h2 id="studentsTableCaption">Listado de Estudiantes</h2>
+      </div>
+      <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="studentsTableCaption">
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th>Estudiante</th>
+              <th>Correo</th>
+              <th>Cursos inscritos</th>
+              <th>Progreso</th>
+              <th>Puntaje</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="studentsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
 
-    <!-- Casilla de Chat para hablar con la IA -->
-    <div class="ai-chat-input-area">
-        <textarea placeholder="Consulta a la IA sobre tus estudiantes..."></textarea>
-        <button type="button"><i class="fas fa-paper-plane"></i> Enviar</button>
-    </div>
+  <div class="ai-chat-input-area"></div>
 
-    <footer class="dashboard-footer">
-        <p>&copy; 2025 Plataforma Lógico-Matemática. Todos los derechos reservados.</p>
-    </footer>
+  <footer class="dashboard-footer">
+    <p>&copy; 2025–2026 <span data-platform-name>Plataforma Lógico-Matemática</span> · UNAD UDR Aguachica</p>
+  </footer>
 
-    <!-- Globo flotante para chatear con la IA -->
-    <div class="ai-chat-float-bubble" onclick="alert('Abrir chat IA (simulación)')">
-        <i class="fas fa-comment-dots"></i>
-    </div>
-    <script>
-        document.getElementById('filterStudentsForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            alert('Filtro aplicado (simulación).');
-        });
-    </script>
+  <button type="button" class="ai-chat-float-bubble" data-open-ai aria-label="Abrir Tutor IA"></button>
+
+  <script type="module" src="js/docente.js"></script>
 </body>
 </html>

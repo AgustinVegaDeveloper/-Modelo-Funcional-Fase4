@@ -1,113 +1,109 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
-    <title>Crear Ejercicios | Docente</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem("color-scheme");if(s){document.querySelector('meta[name="color-scheme"]').content=s;document.documentElement.dataset.scheme=s;}}catch{}</script>
+  <title>Crear Ejercicios | Docente</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-    <header class="dashboard-header docente-header">
-        <h1><i class="fas fa-plus-square"></i> Crear Nuevos Ejercicios</h1>
-        <nav class="dashboard-nav">
-            <div class="support-link-container" style="margin-right: 20px;"><a href="#support" class="support-button"><i class="fas fa-headset"></i> Soporte</a></div>
-            <a href="docente_dashboard.html" class="logout-button"><i class="fas fa-arrow-left"></i> Volver al Dashboard</a>
-        </nav>
-    </header>
+<body data-page="docente_ejercicios">
+  <header class="dashboard-header docente-header" data-app-header data-role="docente" data-title="Crear y Editar Ejercicios" data-back="docente_dashboard.html" data-back-label="Dashboard"></header>
 
-    <main class="dashboard-main docente-module-content">
-        <section class="module-section">
-            <h2><i class="fas fa-pencil-ruler icon-orange"></i> Diseñar Nuevo Ejercicio</h2>
-            <form id="addExerciseForm" class="styled-form">
-                <div>
-                    <label for="exerciseCourse">Seleccionar Curso/Tema:</label>
-                    <select id="exerciseCourse" name="exerciseCourse" required>
-                        <option value="">-- Selecciona un curso --</option>
-                        <option value="logica_prop">Lógica Proposicional Avanzada</option>
-                        <option value="secuencias_intro">Introducción a las Secuencias</option>
-                        <option value="acertijos_var">Acertijos Variados</option>
-                    </select>
-                </div>
-                <div>
-                    <label for="exerciseType">Tipo de Ejercicio:</label>
-                    <select id="exerciseType" name="exerciseType" required>
-                        <option value="opcion_multiple">Opción Múltiple</option>
-                        <option value="verdadero_falso">Verdadero/Falso</option>
-                        <option value="respuesta_corta">Respuesta Corta</option>
-                    </select>
-                </div>
-                <div>
-                    <label for="exerciseStatement">Enunciado del Ejercicio:</label>
-                    <textarea id="exerciseStatement" name="exerciseStatement" rows="4" required></textarea>
-                </div>
-                <!-- Aquí se podrían añadir dinámicamente campos para opciones según el tipo -->
-                <div id="optionsContainer">
-                    <label>Opciones (para opción múltiple):</label>
-                    <input type="text" name="option1" placeholder="Opción A">
-                    <input type="text" name="option2" placeholder="Opción B">
-                    <input type="text" name="option3" placeholder="Opción C">
-                    <input type="text" name="option4" placeholder="Opción D">
-                </div>
-                <div>
-                    <label for="correctAnswer">Respuesta Correcta:</label>
-                    <input type="text" id="correctAnswer" name="correctAnswer" placeholder="Ej: A, Verdadero, 'la respuesta'" required>
-                </div>
-                <div>
-                    <label for="exercisePoints">Puntuación:</label>
-                    <input type="number" id="exercisePoints" name="exercisePoints" min="1" value="10" required>
-                </div>
-                <button type="submit" class="btn-form-submit"><i class="fas fa-save"></i> Guardar Ejercicio</button>
-            </form>
-        </section>
+  <main class="dashboard-main">
+    <section class="module-section">
+      <div class="section-header">
+        <h2>Diseñar Nuevo Ejercicio</h2>
+      </div>
+      <form id="addExerciseForm" class="styled-form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="exerciseCourse">Curso</label>
+            <select id="exerciseCourse" required></select>
+          </div>
+          <div class="field">
+            <label for="exerciseTitle">Título breve</label>
+            <input type="text" id="exerciseTitle" placeholder="Ej: Evaluación de implicación lógica" required>
+          </div>
+          <div class="field">
+            <label for="exerciseType">Tipo de ejercicio</label>
+            <select id="exerciseType" required>
+              <option value="opcion_multiple">Opción Múltiple</option>
+              <option value="verdadero_falso">Verdadero / Falso</option>
+              <option value="respuesta_corta">Respuesta Corta</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="exercisePoints">Puntuación</label>
+            <input type="number" id="exercisePoints" min="1" max="100" value="10" required>
+          </div>
+        </div>
 
-        <section class="module-section">
-            <h2><i class="fas fa-tasks icon-purple"></i> Ejercicios Creados Recientemente</h2>
-            <ul class="item-list">
-                <li>
-                    <span>Ejercicio de Tablas de Verdad (Lógica Proposicional)</span>
-                    <div>
-                        <button class="btn-action-small btn-edit"><i class="fas fa-edit"></i></button>
-                        <button class="btn-action-small btn-delete" onclick="deleteItem(this)"><i class="fas fa-trash"></i></button>
-                    </div>
-                </li>
-                <li>
-                    <span>Secuencia Numérica Simple (Introducción a las Secuencias)</span>
-                    <div>
-                        <button class="btn-action-small btn-edit"><i class="fas fa-edit"></i></button>
-                        <button class="btn-action-small btn-delete" onclick="deleteItem(this)"><i class="fas fa-trash"></i></button>
-                    </div>
-                </li>
-            </ul>
-        </section>
-    </main>
+        <div class="field">
+          <label for="exerciseStatement">Enunciado del ejercicio</label>
+          <textarea id="exerciseStatement" rows="3" placeholder="Redacta claramente la pregunta o problema lógico..." required></textarea>
+        </div>
 
-    <!-- Casilla de Chat para hablar con la IA -->
-    <div class="ai-chat-input-area">
-        <textarea placeholder="¿Necesitas ideas para ejercicios? Pregunta a la IA."></textarea>
-        <button type="button"><i class="fas fa-paper-plane"></i> Enviar</button>
-    </div>
+        <div id="optionsContainer" class="form-grid">
+          <div class="field">
+            <label for="option1">Opción A</label>
+            <input type="text" id="option1" placeholder="Primera opción">
+          </div>
+          <div class="field">
+            <label for="option2">Opción B</label>
+            <input type="text" id="option2" placeholder="Segunda opción">
+          </div>
+          <div class="field">
+            <label for="option3">Opción C (opcional)</label>
+            <input type="text" id="option3" placeholder="Tercera opción">
+          </div>
+          <div class="field">
+            <label for="option4">Opción D (opcional)</label>
+            <input type="text" id="option4" placeholder="Cuarta opción">
+          </div>
+        </div>
 
-    <footer class="dashboard-footer">
-        <p>&copy; 2025 Plataforma Lógico-Matemática. Todos los derechos reservados.</p>
-    </footer>
+        <div class="form-grid">
+          <div class="field">
+            <label for="correctAnswer">Respuesta correcta</label>
+            <span id="answerHint" class="field-hint"></span>
+            <input type="text" id="correctAnswer" aria-describedby="answerHint" placeholder="Ej: A, Verdadero, 32" required>
+          </div>
+          <div class="field">
+            <label for="exerciseExplanation">Explicación pedagógica (retroalimentación)</label>
+            <span class="field-hint">Se muestra al estudiante al responder para reforzar su aprendizaje.</span>
+            <input type="text" id="exerciseExplanation" placeholder="Ej: Porque p → q solo es falso cuando p=V y q=F.">
+          </div>
+        </div>
 
-    <!-- Globo flotante para chatear con la IA -->
-    <div class="ai-chat-float-bubble" onclick="alert('Abrir chat IA (simulación)')">
-        <i class="fas fa-comment-dots"></i>
-    </div>
+        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+          <button type="submit" class="btn btn-primary"><span id="exerciseSubmitLabel">Guardar ejercicio</span></button>
+          <button type="button" id="cancelEditExerciseBtn" class="btn btn-secondary" hidden>Cancelar edición</button>
+        </div>
+      </form>
+    </section>
 
-    <script>
-        document.getElementById('addExerciseForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            alert('Ejercicio guardado (simulación).');
-            this.reset();
-        });
+    <section class="module-section">
+      <div class="section-header">
+        <h2>Banco de Ejercicios</h2>
+        <div class="field" style="min-width:230px;">
+          <label for="filterExerciseCourse" class="visually-hidden">Filtrar por curso</label>
+          <select id="filterExerciseCourse"></select>
+        </div>
+      </div>
+      <ul id="exercisesList" class="item-list"></ul>
+    </section>
+  </main>
 
-        function deleteItem(button) {
-            if (confirm('¿Seguro que quieres eliminar este ejercicio? (simulación)')) {
-                button.closest('li').remove();
-            }
-        }
-    </script>
+  <div class="ai-chat-input-area"></div>
+
+  <footer class="dashboard-footer">
+    <p>&copy; 2025–2026 <span data-platform-name>Plataforma Lógico-Matemática</span> · UNAD UDR Aguachica</p>
+  </footer>
+
+  <button type="button" class="ai-chat-float-bubble" data-open-ai aria-label="Abrir Tutor IA"></button>
+
+  <script type="module" src="js/docente.js"></script>
 </body>
 </html>

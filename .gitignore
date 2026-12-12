@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+# Base de datos SQLite local y archivos temporales
+*.db
+*.db-shm
+*.db-wal
+backend/data/*.db
+backend/data/*.db-*
+
+# Variables de entorno y sistema
+.env
+.DS_Store
+Thumbs.db

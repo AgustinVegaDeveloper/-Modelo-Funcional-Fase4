@@ -1,46 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem("color-scheme");if(s){document.querySelector('meta[name="color-scheme"]').content=s;document.documentElement.dataset.scheme=s;}}catch{}</script>
+  <title>Panel de Administración | Plataforma Lógico-Matemática</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="admin_dashboard">
+  <header class="dashboard-header admin-header" data-app-header data-role="administrador" data-title="Panel de Administración"></header>
 
- <!DOCTYPE html>
- <html lang="es">
- <head>
-    <meta charset="UTF-8">
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script> <!-- Para iconos FontAwesome -->
-    <title>Dashboard Administrador | Plataforma Lógico-Matemática</title>
-    <link rel="stylesheet" href="style.css">
-    </head>
- <body>
-    <header class="dashboard-header admin-header">
-        <h1><i class="fas fa-user-shield"></i> Panel de Administración</h1>
-        <nav class="dashboard-nav">
-            <div class="support-link-container" style="margin-right: 20px;"><a href="#support" class="support-button"><i class="fas fa-headset"></i> Soporte</a></div>
-            <a href="index.html" class="logout-button"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
-        </nav>
-     </header>
-    <main class="dashboard-main">
-        <section class="welcome-message">
-            <h2>Panel de Control Principal</h2>
-            <p>Administra usuarios, contenido y la configuración general de la plataforma.</p>
-        </section>
+  <main class="dashboard-main">
+    <section class="module-section">
+      <div class="section-header">
+        <div>
+          <h2 id="welcomeTitle">Panel de Control Principal</h2>
+          <p class="section-lead">Administra usuarios, materiales de estudio, métricas reales en SQLite y la configuración global de la plataforma.</p>
+        </div>
+        <a href="admin_ver_estadisticas.html" class="btn btn-primary">Ver estadísticas</a>
+      </div>
+      <div id="adminKpis" class="kpi-grid"></div>
+    </section>
 
-        <section class="dashboard-options">
-            <a href="admin_gestionar_usuarios.html" class="dashboard-button"><i class="fas fa-users-cog"></i> Gestionar Usuarios</a>
-            <a href="admin_gestionar_contenido.html" class="dashboard-button"><i class="fas fa-folder-open"></i> Gestionar Contenido</a>
-            <a href="admin_configuracion_plataforma.html" class="dashboard-button"><i class="fas fa-cogs"></i> Configuración Plataforma</a>
-            <a href="admin_ver_estadisticas.html" class="dashboard-button"><i class="fas fa-chart-bar"></i> Ver Estadísticas</a>
-        </section>
-     </main>
+    <section class="module-section">
+      <div class="section-header">
+        <h2>Módulos Administrativos</h2>
+      </div>
+      <div id="adminTiles" class="dashboard-options"></div>
+    </section>
+  </main>
 
-    <!-- Casilla de Chat para hablar con la IA -->
-    <div class="ai-chat-input-area">
-        <textarea placeholder="Realiza consultas administrativas a la IA..."></textarea>
-        <button type="button"><i class="fas fa-paper-plane"></i> Enviar</button>
-    </div>
+  <div class="ai-chat-input-area"></div>
 
-     <footer class="dashboard-footer">
-        <p>&copy; 2025 Plataforma Lógico-Matemática. Todos los derechos reservados.</p>
-    </footer>
-    <!-- Globo flotante para chatear con la IA -->
-    <div class="ai-chat-float-bubble" onclick="alert('Abrir chat IA (simulación)')">
-        <i class="fas fa-comment-dots"></i>
-    </div>
- </body>
- </html>
+  <footer class="dashboard-footer">
+    <p>&copy; 2025–2026 <span data-platform-name>Plataforma Lógico-Matemática</span> · UNAD UDR Aguachica</p>
+  </footer>
+
+  <button type="button" class="ai-chat-float-bubble" data-open-ai aria-label="Abrir Tutor IA"></button>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

@@ -1,75 +1,157 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
-    <title>Plataforma de Estudio Lógico-Matemática</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem("color-scheme");if(s){document.querySelector('meta[name="color-scheme"]').content=s;document.documentElement.dataset.scheme=s;}}catch{}</script>
+  <title>Plataforma de Estudio Pensamiento Lógico-Matemático | UNAD UDR Aguachica</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-    <main>
-        <div class="project-info-container">
-            <!-- Título Principal del Proyecto -->
-            <h1 class="project-main-title">Integración de tecnologías digitales en el pensamiento lógico y herramientas
-digitales para estudiantes de primera matrícula en la UNAD UDR Aguachica</h1>
-
-            <!-- Sección de Autores -->
-            <div class="authors-details">
-                <h2>Autores</h2>
-                <p>Agustín Alberto Vega Basto</p>
-                <p>Disnella Judith Manjarres Jiménez</p>
-            </div>
-
-            <!-- Detalles Adicionales del Proyecto -->
-            <div class="project-meta-details">
-                <p>Proyecto de Grado</p>
-                <p>Mayo 2025</p>
-            </div>
-        </div>
-        <div class="login-container">
-            <h2>Bienvenido a la Plataforma de Estudio Pensamiento Lógico-Matemático</h2>
-            <form id="login-form">
-                <label for="username">Nombre de Usuario:</label>
-                <input type="text" id="username" name="username" required>
-
-                <label for="password">Contraseña:</label>
-                <input type="password" id="password" name="password" required>
-
-                <label for="rol">Selecciona tu rol:</label> <!-- Se mantiene para la lógica de redirección -->
-                <select id="rol" name="rol">
-                    <option value="estudiante">Estudiante</option>
-                    <option value="docente">Docente</option>
-                    <option value="admin">Administrador</option>
-                </select>
-
-                <button type="submit">Ingresar</button>
-            </form>
-        </div>
-
-        <!-- Casilla de Chat para hablar con la IA -->
-        <div class="ai-chat-input-area">
-            <textarea placeholder="Escribe tu consulta para la IA aquí..."></textarea>
-            <button type="button"><i class="fas fa-paper-plane"></i> Enviar</button>
-        </div>
-    </main>
-
-    <!-- Globo flotante para chatear con la IA -->
-    <div class="ai-chat-float-bubble" onclick="alert('Abrir chat IA (simulación)')">
-        <i class="fas fa-comment-dots"></i>
+<body class="auth-page" data-page="login">
+  <header class="auth-topbar">
+    <span class="institution-badge">UNAD · UDR Aguachica · Fase 4 TRL5</span>
+    <div class="auth-topbar-actions">
+      <button type="button" class="theme-toggle-btn" data-toggle-theme>
+        <span class="theme-opt-dark">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span>Oscuro</span><span class="visually-hidden"> — cambiar a modo oscuro</span>
+        </span>
+        <span class="theme-opt-light">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <span>Claro</span><span class="visually-hidden"> — cambiar a modo claro</span>
+        </span>
+      </button>
+      <button type="button" class="btn btn-outline btn-sm" data-open-ai>Chatbot</button>
+      <button type="button" class="btn btn-outline btn-sm" data-open-support>Soporte</button>
     </div>
+  </header>
+  <main class="auth-shell">
+    <section class="hero-panel" aria-labelledby="projectTitle">
+      <h1 id="projectTitle" class="project-main-title">
+        Integración de tecnologías digitales en el pensamiento lógico y herramientas digitales para estudiantes de primera matrícula en la UNAD UDR Aguachica
+      </h1>
+      <p id="heroSubtitle" class="section-lead">
+        Plataforma interactiva respaldada por FastAPI y SQLite para practicar lógica proposicional, secuencias, acertijos y herramientas digitales con acompañamiento docente y Tutor IA.
+      </p>
 
-    <script>
-        document.getElementById('login-form').onsubmit = function(e) {
-            e.preventDefault();
-            const rol = document.getElementById('rol').value;
-            const username = document.getElementById('username').value;
-            // En una aplicación real, aquí validarías el username y password
-            // Por ahora, solo redirigimos basado en el rol.
-            console.log('Usuario:', username, 'Rol:', rol); // Para depuración
+      <ul class="hero-features">
+        <li>
+          <div>
+            <strong>Práctica con retroalimentación</strong>
+            Opción múltiple, verdadero/falso y respuesta corta con explicación pedagógica inmediata.
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Progreso y logros reales</strong>
+            Seguimiento automático por curso almacenado en SQLite para estudiantes y docentes.
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Tutor IA integrado</strong>
+            Genera tablas de verdad, analiza series numéricas y resuelve dudas conceptuales.
+          </div>
+        </li>
+      </ul>
 
-            // Redirige a páginas específicas, por ejemplo: dashboard_estudiante.html
-            window.location.href = rol + '_dashboard.html'; // Ajusta esto según tus nombres de archivo
-        }
-    </script>
+      <div class="authors-card">
+        <div>
+          <h2>Autores</h2>
+          <p><strong>Agustín Alberto Vega Basto</strong></p>
+          <p><strong>Disnella Judith Manjarres Jiménez</strong></p>
+        </div>
+        <div class="meta-pill-group">
+          <span>Proyecto de Grado</span>
+          <span>Mayo 2025 · v2.0 SQLite</span>
+          <button type="button" class="btn btn-outline btn-sm" data-open-support>Solicitar soporte</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth-card" aria-labelledby="authHeading">
+      <h2 id="authHeading" style="margin:0 0 1rem; font-size:1.35rem;" data-platform-name>
+        Plataforma de Estudio Pensamiento Lógico-Matemático
+      </h2>
+
+      <div id="maintenanceBanner" class="maintenance-banner" role="alert" hidden>
+        La plataforma se encuentra en modo mantenimiento. Solo administradores pueden ingresar temporalmente.
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Acceso a la plataforma">
+        <button type="button" class="auth-tab" role="tab" id="tabLogin" aria-selected="true" aria-controls="panelLogin">
+          Iniciar sesión
+        </button>
+        <button type="button" class="auth-tab" role="tab" id="tabRegister" aria-selected="false" aria-controls="panelRegister">
+          Crear cuenta
+        </button>
+      </div>
+
+      <div id="authAlert" class="form-alert error" role="alert" hidden style="margin-bottom:1rem;"></div>
+
+      <div id="panelLogin" role="tabpanel" aria-labelledby="tabLogin">
+        <form id="loginForm" class="styled-form">
+          <div class="field">
+            <label for="loginEmail">Correo institucional o personal</label>
+            <input type="email" id="loginEmail" name="correo" autocomplete="username" spellcheck="false" enterkeyhint="next" placeholder="estudiante@unad.edu.co" required>
+          </div>
+
+          <div class="field">
+            <label for="loginPassword">Contraseña</label>
+            <div class="password-wrapper">
+              <input type="password" id="loginPassword" name="contrasena" autocomplete="current-password" enterkeyhint="done" minlength="4" required>
+              <button type="button" class="password-toggle" data-toggle-password="loginPassword" aria-pressed="false">Mostrar</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Ingresar a la plataforma</button>
+        </form>
+
+        <div class="demo-access-box">
+          <p>Acceso rápido de demostración (cuentas precargadas en SQLite):</p>
+          <div class="demo-buttons">
+            <button type="button" class="btn btn-secondary btn-sm" data-demo-role="estudiante">Estudiante</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-demo-role="docente">Docente</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-demo-role="administrador">Admin</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="panelRegister" role="tabpanel" aria-labelledby="tabRegister" hidden>
+        <form id="registerForm" class="styled-form">
+          <div class="field">
+            <label for="regName">Nombre completo</label>
+            <input type="text" id="regName" name="nombre" autocomplete="name" enterkeyhint="next" placeholder="Ej: María Fernanda López" required>
+          </div>
+
+          <div class="field">
+            <label for="regEmail">Correo electrónico</label>
+            <input type="email" id="regEmail" name="correo" autocomplete="email" spellcheck="false" enterkeyhint="next" placeholder="nombre@unad.edu.co" required>
+          </div>
+
+          <div class="field">
+            <label for="regPassword">Contraseña (mínimo 6 caracteres)</label>
+            <div class="password-wrapper">
+              <input type="password" id="regPassword" name="contrasena" autocomplete="new-password" enterkeyhint="done" minlength="6" required>
+              <button type="button" class="password-toggle" data-toggle-password="regPassword" aria-pressed="false">Mostrar</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-success btn-block">Registrarme como estudiante</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="ai-chat-input-area"></div>
+
+  <footer class="dashboard-footer">
+    <p>&copy; 2025–2026 <span data-platform-name>Plataforma Lógico-Matemática</span> · UNAD UDR Aguachica</p>
+  </footer>
+
+  <button type="button" class="ai-chat-float-bubble" data-open-ai aria-label="Abrir Tutor IA"></button>
+
+  <script type="module" src="js/auth.js"></script>
 </body>
 </html>

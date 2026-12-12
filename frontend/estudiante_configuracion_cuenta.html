@@ -1,66 +1,74 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
-    <title>Configuración de Cuenta | Estudiante</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem("color-scheme");if(s){document.querySelector('meta[name="color-scheme"]').content=s;document.documentElement.dataset.scheme=s;}}catch{}</script>
+  <title>Configuración de Cuenta | Estudiante</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-    <header class="dashboard-header estudiante-header">
-        <h1><i class="fas fa-cog"></i> Configuración de Cuenta</h1>
-        <nav class="dashboard-nav">
-            <div class="support-link-container" style="margin-right: 20px;"><a href="#support" class="support-button"><i class="fas fa-headset"></i> Soporte</a></div>
-            <a href="estudiante_dashboard.html" class="logout-button"><i class="fas fa-arrow-left"></i> Volver al Dashboard</a>
-        </nav>
-    </header>
+<body data-page="estudiante_configuracion">
+  <header class="dashboard-header estudiante-header" data-app-header data-role="estudiante" data-title="Configuración de Cuenta" data-back="estudiante_dashboard.html" data-back-label="Dashboard"></header>
 
-    <main class="dashboard-main estudiante-module-content">
-        <section class="account-settings-form">
-            <h2>Actualiza tu Información</h2>
-            <form id="studentSettingsForm" class="styled-form">
-                <div>
-                    <label for="studentName">Nombre Completo:</label>
-                    <input type="text" id="studentName" value="Nombre Estudiante Actual" required>
-                </div>
-                <div>
-                    <label for="studentEmail">Correo Electrónico:</label>
-                    <input type="email" id="studentEmail" value="estudiante@example.com" required>
-                </div>
-                <div>
-                    <label for="studentPassword">Nueva Contraseña (opcional):</label>
-                    <input type="password" id="studentPassword" placeholder="Dejar en blanco para no cambiar">
-                </div>
-                <div>
-                    <label for="studentConfirmPassword">Confirmar Nueva Contraseña:</label>
-                    <input type="password" id="studentConfirmPassword" placeholder="Confirmar nueva contraseña">
-                </div>
-                <button type="submit" class="btn-form-submit">Guardar Cambios</button>
-            </form>
-        </section>
-    </main>
+  <main class="dashboard-main">
+    <section class="module-section" style="max-width:720px;width:100%;margin:0 auto;">
+      <div class="section-header">
+        <div>
+          <h2>Actualiza tu Información</h2>
+          <p class="section-lead">Los cambios se guardan directamente en tu cuenta en SQLite.</p>
+        </div>
+      </div>
 
-    <!-- Casilla de Chat para hablar con la IA -->
-    <div class="ai-chat-input-area">
-        <textarea placeholder="¿Necesitas ayuda con la configuración? Pregunta a la IA."></textarea>
-        <button type="button"><i class="fas fa-paper-plane"></i> Enviar</button>
-    </div>
+      <form id="studentSettingsForm" class="styled-form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="studentName">Nombre completo</label>
+            <input type="text" id="studentName" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="studentEmail">Correo electrónico</label>
+            <input type="email" id="studentEmail" autocomplete="email" spellcheck="false" required>
+          </div>
+        </div>
 
-    <footer class="dashboard-footer">
-    <p>&copy; 2025 Plataforma Lógico-Matemática. Todos los derechos reservados.</p>
-    </footer>
+        <hr style="border:none;border-top:1px solid var(--border-subtle);width:100%;">
+        <p class="field-hint" style="margin:0;">Si deseas cambiar tu contraseña, completa los tres campos siguientes:</p>
 
-    <!-- Globo flotante para chatear con la IA -->
-    <div class="ai-chat-float-bubble" onclick="alert('Abrir chat IA (simulación)')">
-        <i class="fas fa-comment-dots"></i>
-    </div>
+        <div class="field">
+          <label for="studentCurrentPassword">Contraseña actual</label>
+          <div class="password-wrapper">
+            <input type="password" id="studentCurrentPassword" autocomplete="current-password" placeholder="Requerida solo si cambias contraseña">
+            <button type="button" class="password-toggle" data-toggle-password="studentCurrentPassword" aria-pressed="false">Mostrar</button>
+          </div>
+        </div>
 
-    <script>
-        document.getElementById('studentSettingsForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            // Lógica simulada para guardar cambios
-            alert('¡Configuración guardada con éxito! (Simulación)');
-        });
-    </script>
+        <div class="form-grid">
+          <div class="field">
+            <label for="studentPassword">Nueva contraseña (opcional)</label>
+            <input type="password" id="studentPassword" autocomplete="new-password" minlength="6" placeholder="Mínimo 6 caracteres">
+          </div>
+          <div class="field">
+            <label for="studentConfirmPassword">Confirmar nueva contraseña</label>
+            <input type="password" id="studentConfirmPassword" autocomplete="new-password" minlength="6" placeholder="Repite la nueva contraseña">
+          </div>
+        </div>
+
+        <div>
+          <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <div class="ai-chat-input-area"></div>
+
+  <footer class="dashboard-footer">
+    <p>&copy; 2025–2026 <span data-platform-name>Plataforma Lógico-Matemática</span> · UNAD UDR Aguachica</p>
+  </footer>
+
+  <button type="button" class="ai-chat-float-bubble" data-open-ai aria-label="Abrir Tutor IA"></button>
+
+  <script type="module" src="js/estudiante.js"></script>
 </body>
 </html>

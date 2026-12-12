@@ -1,76 +1,65 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
-    <title>Ver Estadísticas | Admin</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem("color-scheme");if(s){document.querySelector('meta[name="color-scheme"]').content=s;document.documentElement.dataset.scheme=s;}}catch{}</script>
+  <title>Ver Estadísticas | Admin</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-    <header class="dashboard-header admin-header">
-        <h1><i class="fas fa-chart-bar"></i> Ver Estadísticas</h1>
-        <nav class="dashboard-nav">
-            <div class="support-link-container" style="margin-right: 20px;"><a href="#support" class="support-button"><i class="fas fa-headset"></i> Soporte</a></div>
-            <a href="admin_dashboard.html" class="logout-button"><i class="fas fa-arrow-left"></i> Volver al Panel</a>
-        </nav>
-    </header>
+<body data-page="admin_estadisticas">
+  <header class="dashboard-header admin-header" data-app-header data-role="administrador" data-title="Estadísticas y Soporte" data-back="admin_dashboard.html" data-back-label="Panel"></header>
 
-    <main class="dashboard-main admin-module-content">
-        <section class="stats-overview">
-            <h2>Resumen General</h2>
-            <div class="stat-item">
-                <p>Usuarios Registrados:</p>
-                <span id="totalUsers">150</span>
-            </div>
-            <div class="stat-item">
-                <p>Ejercicios Completados Hoy:</p>
-                <span id="exercisesToday">75</span>
-            </div>
-            <div class="stat-item">
-                <p>Tasa de Finalización Promedio:</p>
-                <span id="avgCompletion">65%</span>
-            </div>
-            <button onclick="refreshStats()">Actualizar Estadísticas (Simulado)</button>
-        </section>
+  <main class="dashboard-main">
+    <section class="module-section">
+      <div class="section-header">
+        <h2>Resumen General (Datos Reales SQLite)</h2>
+        <button type="button" id="refreshStatsBtn" class="btn btn-secondary btn-sm">Actualizar estadísticas</button>
+      </div>
+      <div id="statsKpis" class="kpi-grid"></div>
+    </section>
 
-                <!-- Aquí podrías añadir mockups de gráficos si lo deseas -->
-        <section>
-            <h3>Actividad de Usuarios (Simulado)</h3>
-            <p><em>(Visualización de gráfico iría aquí)</em></p>
-            <h2><i class="fas fa-chart-line"></i> Actividad de Usuarios (Gráfica Simulada)</h2>
-            <div class="stats-graph-placeholder">
-                <p>📈 Visualización de Datos de Actividad 📊</p>
-                <span>(Aquí se mostraría una gráfica interactiva)</span>
-            </div>
-         </section>
-     </main>
+    <section class="charts-grid">
+      <div class="chart-card">
+        <h3>Actividad de Respuestas (Últimos 7 días)</h3>
+        <div id="dailyActivityChart"></div>
+      </div>
+      <div class="chart-card">
+        <h3>Avance Promedio por Curso</h3>
+        <div id="courseProgressChart"></div>
+      </div>
+    </section>
 
-    <!-- Casilla de Chat para hablar con la IA -->
-    <div class="ai-chat-input-area">
-        <textarea placeholder="Consulta a la IA sobre las estadísticas..."></textarea>
-        <button type="button"><i class="fas fa-paper-plane"></i> Enviar</button>
-    </div>
+    <section class="module-section">
+      <div class="section-header">
+        <h2 id="ticketsCaption">Tickets de Soporte Recibidos</h2>
+      </div>
+      <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="ticketsCaption">
+        <table class="styled-table">
+          <thead>
+            <tr>
+              <th>Contacto</th>
+              <th>Asunto</th>
+              <th>Mensaje</th>
+              <th>Fecha</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="ticketsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
 
-    <footer class="dashboard-footer">
-        <p>&copy; 2025 Plataforma Lógico-Matemática. Todos los derechos reservados.</p>
-    </footer>
+  <div class="ai-chat-input-area"></div>
 
-    <!-- Globo flotante para chatear con la IA -->
-    <div class="ai-chat-float-bubble" onclick="alert('Abrir chat IA (simulación)')">
-        <i class="fas fa-comment-dots"></i>
-    </div>
+  <footer class="dashboard-footer">
+    <p>&copy; 2025–2026 <span data-platform-name>Plataforma Lógico-Matemática</span> · UNAD UDR Aguachica</p>
+  </footer>
 
-    <script>
-        function refreshStats() {
-            // Simula la actualización de datos
-            document.getElementById('totalUsers').textContent = Math.floor(Math.random() * 50) + 150;
-            document.getElementById('exercisesToday').textContent = Math.floor(Math.random() * 100);
-            document.getElementById('avgCompletion').textContent = (Math.floor(Math.random() * 40) + 50) + '%';
-            alert('Estadísticas actualizadas (simulación)');
-        }
+  <button type="button" class="ai-chat-float-bubble" data-open-ai aria-label="Abrir Tutor IA"></button>
 
-        // Cargar estadísticas iniciales (podría ser la misma función)
-        // refreshStats(); // Descomentar si quieres que se "carguen" al inicio
-    </script>
+  <script type="module" src="js/admin.js"></script>
 </body>
 </html>
